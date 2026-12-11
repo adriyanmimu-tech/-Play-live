@@ -425,14 +425,40 @@
       white-space: nowrap;
     }
 
-    /* Inside PlayLive — Swipeable Preview Gallery */
+    /* Inside PlayLive — Swipeable Real Screenshot Gallery */
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .track-arrow {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      align-items: center;
+      justify-content: center;
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+
+    .track-arrow:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
     .preview-track {
       display: flex;
       gap: 16px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding-bottom: 8px;
+      scroll-padding-left: 4px;
+      padding: 4px 2px 12px;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
 
     .preview-track::-webkit-scrollbar {
@@ -440,17 +466,21 @@
     }
 
     .preview-card {
-      flex: 0 0 82%;
-      max-width: 340px;
+      flex: 0 0 76%;
+      max-width: 292px;
       scroll-snap-align: start;
-      background: var(--surface);
+      background:
+        radial-gradient(260px 130px at 50% 0%, rgba(14, 165, 233, 0.13), transparent 75%),
+        var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      text-align: left;
+      border-radius: 22px;
+      padding: 20px 16px 0;
+      text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
       transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
     }
 
@@ -460,147 +490,66 @@
     }
 
     .preview-kicker {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--accent);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.04em;
     }
 
     .preview-heading {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text);
-      margin-top: -10px;
+      line-height: 1.25;
     }
 
     .preview-sub {
-      font-size: 13.5px;
+      font-size: 12.5px;
       color: var(--text-secondary);
-      margin-top: -10px;
+      line-height: 1.4;
+      margin-bottom: 10px;
     }
 
-    /* Authentic Dark App UI Mockup Previews inside Cards */
-    .ui-frame {
-      background: #080B11;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 176px;
-    }
-
-    .ui-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .ui-meta {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .ui-live-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #F43F5E;
-      letter-spacing: 0.03em;
-    }
-
-    .ui-match-box {
-      background: #101622;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 10px;
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .ui-teams {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .ui-vs {
-      font-size: 11px;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .ui-action-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      padding-top: 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .ui-action-cta {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .ui-player-screen {
-      background: linear-gradient(150deg, #0D1B2A 0%, #06090F 100%);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 10px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 116px;
-    }
-
-    .ui-progress {
-      height: 4px;
+    .phone-shot-wrap {
       width: 100%;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 99px;
+      aspect-ratio: 9 / 15.8;
+      border-radius: 16px 16px 0 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: none;
+      background: #05070B;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .phone-shot-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .lightbox-shot-frame {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #05070B;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px;
       overflow: hidden;
     }
 
-    .ui-progress-fill {
-      height: 100%;
-      width: 78%;
-      background: var(--accent);
-      border-radius: 99px;
-    }
-
-    .ui-server-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .ui-server-item {
-      background: #101622;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .ui-server-item.active {
-      border-color: rgba(14, 165, 233, 0.55);
-      color: #E0F2FE;
+    .lightbox-shot-frame img {
+      max-height: 68vh;
+      width: auto;
+      max-width: 100%;
+      border-radius: 12px;
+      object-fit: contain;
+      display: block;
     }
 
     /* Install Steps & Release Notes */
@@ -810,15 +759,17 @@
         text-align: left;
       }
 
+      .track-arrow {
+        display: inline-flex;
+      }
+
       .preview-track {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        overflow: visible;
+        gap: 20px;
       }
 
       .preview-card {
-        flex: none;
-        max-width: none;
+        flex: 0 0 280px;
+        max-width: 280px;
       }
 
       .info-grid {
@@ -907,8 +858,8 @@
 
       <div class="spec-grid" aria-label="APK Specifications">
         <div class="spec-cell">
-          <div class="spec-val font-mono" id="specSize">15.8 MB</div>
-          <div class="spec-label" id="specSizeLabel">Optimized APK</div>
+          <div class="spec-val font-mono" id="specSize">4.0 MB</div>
+          <div class="spec-label" id="specSizeLabel">Ultra-Light APK</div>
         </div>
         <div class="spec-cell">
           <div class="spec-val font-mono" id="specVersion">v2.4.1</div>
@@ -928,98 +879,74 @@
     <section id="preview" class="section">
       <div class="section-head">
         <h2 class="section-title" id="insideTitle">Inside PlayLive</h2>
-        <span class="section-hint" id="insideHint">Tap to zoom · Swipe →</span>
+        <div class="preview-controls">
+          <span class="section-hint" id="insideHint">Tap to zoom · Swipe →</span>
+          <button type="button" class="track-arrow" id="trackPrevBtn" aria-label="Scroll screenshots left">←</button>
+          <button type="button" class="track-arrow" id="trackNextBtn" aria-label="Scroll screenshots right">→</button>
+        </div>
       </div>
 
       <div class="preview-track" id="previewTrack">
-        <button type="button" class="preview-card" data-preview-idx="0">
-          <span class="preview-kicker">Match Center</span>
-          <span class="preview-heading">Live Cricket &amp; Football</span>
-          <span class="preview-sub">Real-time match schedules, live kickoffs &amp; instant server switching.</span>
-          <div class="ui-frame">
-            <div class="ui-row">
-              <span class="ui-meta">UEFA Champions League</span>
-              <span class="ui-live-label">LIVE</span>
-            </div>
-            <div class="ui-match-box">
-              <div class="ui-teams">
-                <span>Arsenal</span>
-                <span class="ui-vs">VS</span>
-                <span>Real Madrid</span>
-              </div>
-              <div class="ui-action-bar">
-                <span>HD · 4 Servers Ready</span>
-                <span class="ui-action-cta">Watch Live →</span>
-              </div>
-            </div>
-            <div class="ui-match-box">
-              <div class="ui-teams">
-                <span>Bangladesh</span>
-                <span class="ui-vs">VS</span>
-                <span>India</span>
-              </div>
-              <div class="ui-action-bar">
-                <span>Cricket International</span>
-                <span class="ui-action-cta">Servers →</span>
-              </div>
-            </div>
+        <button type="button" class="preview-card" data-preview-idx="0" data-shot="./screens/screen-1.jpg">
+          <span class="preview-kicker">Live Home</span>
+          <span class="preview-heading">All Live Sports</span>
+          <span class="preview-sub">Cricket, Football, MMA, Tennis &amp; Snooker live</span>
+          <div class="phone-shot-wrap">
+            <img src="./screens/screen-1.jpg" alt="PlayLive Home Screen showing live sports matches" loading="eager" decoding="async" referrerpolicy="no-referrer" />
           </div>
         </button>
 
-        <button type="button" class="preview-card" data-preview-idx="1">
-          <span class="preview-kicker">Anti-Buffering Player</span>
-          <span class="preview-heading">Multi-Server HD Engine</span>
-          <span class="preview-sub">Auto HD quality selector, Picture-in-Picture &amp; 1-tap server switch.</span>
-          <div class="ui-frame">
-            <div class="ui-player-screen">
-              <div class="ui-row">
-                <span class="ui-meta">AUTO HD · 1080p</span>
-                <span class="ui-live-label">LIVE</span>
-              </div>
-              <div>
-                <div class="ui-row" style="margin-bottom:6px;">
-                  <span class="ui-meta font-mono">LIVE EDGE</span>
-                  <span class="ui-meta font-mono">60 FPS</span>
-                </div>
-                <div class="ui-progress"><div class="ui-progress-fill"></div></div>
-              </div>
-            </div>
-            <div class="ui-server-list">
-              <div class="ui-server-item active"><span>Server 1</span><span class="font-mono" style="font-size:11px;">HD</span></div>
-              <div class="ui-server-item"><span>Server 2</span><span class="font-mono" style="font-size:11px;">FHD</span></div>
-            </div>
+        <button type="button" class="preview-card" data-preview-idx="1" data-shot="./screens/screen-2.jpg">
+          <span class="preview-kicker">HD Broadcast</span>
+          <span class="preview-heading">Instant Live Player</span>
+          <span class="preview-sub">Auto HD playback with live match switcher below</span>
+          <div class="phone-shot-wrap">
+            <img src="./screens/screen-2.jpg" alt="PlayLive HD Video Player playing live sports broadcast" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
           </div>
         </button>
 
-        <button type="button" class="preview-card" data-preview-idx="2">
-          <span class="preview-kicker">Always Up to Date</span>
-          <span class="preview-heading">1-Click In-App Updates</span>
-          <span class="preview-sub">Install once and get automatic in-app update popups with live progress.</span>
-          <div class="ui-frame">
-            <div class="ui-row">
-              <span class="ui-meta">24/7 Sports TV &amp; Highlights</span>
-              <span class="ui-meta font-mono" id="cardVerTag">v2.4.1</span>
-            </div>
-            <div class="ui-match-box">
-              <div class="ui-teams">
-                <span>T Sports HD</span>
-                <span class="ui-action-cta">24/7</span>
-              </div>
-              <div class="ui-action-bar">
-                <span>Star Sports · Sky · TNT · beIN</span>
-                <span>HD</span>
-              </div>
-            </div>
-            <div class="ui-match-box">
-              <div class="ui-teams">
-                <span>Auto-Updater Ready</span>
-                <span style="color:#22C55E;font-size:12px;">Active</span>
-              </div>
-              <div class="ui-action-bar">
-                <span>Direct in-app download &amp; install</span>
-                <span class="font-mono">100%</span>
-              </div>
-            </div>
+        <button type="button" class="preview-card" data-preview-idx="2" data-shot="./screens/screen-3.jpg">
+          <span class="preview-kicker">Pro Controls</span>
+          <span class="preview-heading">PiP, Lock &amp; Speed</span>
+          <span class="preview-sub">Quality picker, 1.0x speed, screen lock &amp; PiP</span>
+          <div class="phone-shot-wrap">
+            <img src="./screens/screen-3.jpg" alt="PlayLive Player Controls with Auto HD and Picture-in-Picture" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+        </button>
+
+        <button type="button" class="preview-card" data-preview-idx="3" data-shot="./screens/screen-4.jpg">
+          <span class="preview-kicker">Zero Buffering</span>
+          <span class="preview-heading">Stream Launchpad</span>
+          <span class="preview-sub">Switch between FHD &amp; HD servers in one tap</span>
+          <div class="phone-shot-wrap">
+            <img src="./screens/screen-4.jpg" alt="PlayLive Stream Launchpad multi-server FHD selector" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+        </button>
+
+        <button type="button" class="preview-card" data-preview-idx="4" data-shot="./screens/screen-5.jpg">
+          <span class="preview-kicker">24/7 Live TV</span>
+          <span class="preview-heading">150+ Sports Channels</span>
+          <span class="preview-sub">T Sports, Gazi TV, Star Sports, beIN &amp; ESPN</span>
+          <div class="phone-shot-wrap">
+            <img src="./screens/screen-5.jpg" alt="PlayLive Channels directory with T Sports, Gazi TV, Star Sports, beIN Sports" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+        </button>
+
+        <button type="button" class="preview-card" data-preview-idx="5" data-shot="./screens/screen-6.jpg">
+          <span class="preview-kicker">Match Recaps</span>
+          <span class="preview-heading">Official Highlights</span>
+          <span class="preview-sub">Catch up on Champions League &amp; Europa matches</span>
+          <div class="phone-shot-wrap">
+            <img src="./screens/screen-6.jpg" alt="PlayLive Highlights tab with official match recaps" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          </div>
+        </button>
+
+        <button type="button" class="preview-card" data-preview-idx="6" data-shot="./screens/screen-7.jpg">
+          <span class="preview-kicker">Smart Directory</span>
+          <span class="preview-heading">Sports Categories</span>
+          <span class="preview-sub">Browse Bangla Sports, Cricket, Football &amp; PPV</span>
+          <div class="phone-shot-wrap">
+            <img src="./screens/screen-7.jpg" alt="PlayLive Categories screen showing all sports streams" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
           </div>
         </button>
       </div>
@@ -1106,7 +1033,7 @@
           downloading: "Starting APK download… Check your browser downloads bar.",
           shareCopy: "Copy Link",
           copied: "Link Copied",
-          sizeLabel: "Optimized APK",
+          sizeLabel: "Ultra-Light APK",
           verLabel: "Latest Build",
           osLabel: "Fast & Smooth",
           safeLabel: "Signed & Safe",
@@ -1258,8 +1185,22 @@
         }
       });
 
-      // Lightbox Zoom Logic
+      // Lightbox Zoom & Swipe Logic for Real Screenshots
       const cards = Array.from(document.querySelectorAll(".preview-card"));
+      const previewTrack = document.getElementById("previewTrack");
+      const trackPrevBtn = document.getElementById("trackPrevBtn");
+      const trackNextBtn = document.getElementById("trackNextBtn");
+
+      if (trackPrevBtn && previewTrack) {
+        trackPrevBtn.addEventListener("click", function () {
+          previewTrack.scrollBy({ left: -300, behavior: "smooth" });
+        });
+      }
+      if (trackNextBtn && previewTrack) {
+        trackNextBtn.addEventListener("click", function () {
+          previewTrack.scrollBy({ left: 300, behavior: "smooth" });
+        });
+      }
 
       function renderLightbox(idx) {
         activeLightboxIdx = (idx + cards.length) % cards.length;
@@ -1268,15 +1209,17 @@
         const kicker = card.querySelector(".preview-kicker");
         const heading = card.querySelector(".preview-heading");
         const sub = card.querySelector(".preview-sub");
-        const frame = card.querySelector(".ui-frame");
+        const shotSrc = card.getAttribute("data-shot") || "";
 
         els.lightboxKicker.textContent = kicker ? kicker.textContent : "Preview";
         els.lightboxTitle.textContent = heading ? heading.textContent : "PlayLive";
         els.lightboxBody.innerHTML =
-          '<p style="font-size:14px;color:var(--text-secondary);margin-bottom:14px;">' +
+          '<p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:12px;">' +
             (sub ? sub.textContent : "") +
           '</p>' +
-          (frame ? frame.outerHTML : "");
+          '<div class="lightbox-shot-frame">' +
+            '<img src="' + shotSrc + '" alt="' + (heading ? heading.textContent : "PlayLive Screenshot") + '" referrerpolicy="no-referrer" />' +
+          '</div>';
         els.lightboxCounter.textContent = (activeLightboxIdx + 1) + " / " + cards.length;
       }
 
@@ -1300,6 +1243,19 @@
       els.lightbox.addEventListener("click", function (e) {
         if (e.target === els.lightbox) closeLightbox();
       });
+
+      let touchStartX = 0;
+      els.lightbox.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      els.lightbox.addEventListener("touchend", function (e) {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 45) {
+          renderLightbox(dx < 0 ? activeLightboxIdx + 1 : activeLightboxIdx - 1);
+        }
+      }, { passive: true });
+
       document.addEventListener("keydown", function (e) {
         if (!els.lightbox.classList.contains("open")) return;
         if (e.key === "Escape") closeLightbox();
