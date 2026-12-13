@@ -794,7 +794,7 @@
         <a href="#install">How to Install</a>
         <a href="#release">Release Notes</a>
       </nav>
-      <a href="https://github.com/adriyanmimu-tech/-Play-live/releases/latest/download/Sports-Live-Release.apk" id="navDownloadBtn" class="topbar-cta">Download APK</a>
+      <a href="https://github.com/adriyanmimu-tech/Play-APK/releases/latest/download/Sports-Live-Release.apk" id="navDownloadBtn" class="topbar-cta">Download APK</a>
     </div>
   </header>
 
@@ -814,7 +814,7 @@
         <div class="hero-meta">
           <span id="metaReleaseLabel">Official Android Release</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span id="metaVersion" class="ver-text">v2.4.1</span>
+          <span id="metaVersion" class="ver-text">v2.5.0</span>
           <span class="sep" aria-hidden="true">·</span>
           <span>Signed APK</span>
         </div>
@@ -826,7 +826,7 @@
         </p>
 
         <div class="cta-stack">
-          <a href="https://github.com/adriyanmimu-tech/-Play-live/releases/latest/download/Sports-Live-Release.apk" id="heroDownloadBtn" class="primary-download-btn">
+          <a href="https://github.com/adriyanmimu-tech/Play-APK/releases/latest/download/Sports-Live-Release.apk" id="heroDownloadBtn" class="primary-download-btn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
@@ -862,7 +862,7 @@
           <div class="spec-label" id="specSizeLabel">Ultra-Light APK</div>
         </div>
         <div class="spec-cell">
-          <div class="spec-val font-mono" id="specVersion">v2.4.1</div>
+          <div class="spec-val font-mono" id="specVersion">v2.5.0</div>
           <div class="spec-label" id="specVerLabel">Latest Build</div>
         </div>
         <div class="spec-cell">
@@ -1296,12 +1296,12 @@
       }
 
       async function fetchFromGithubReleases() {
-        const repos = [];
+        const repos = ["adriyanmimu-tech/Play-APK"];
         const host = window.location.hostname || "";
         if (host.endsWith(".github.io")) {
           const owner = host.replace(/\.github\.io$/i, "");
           const seg = (window.location.pathname || "").split("/").filter(Boolean)[0];
-          if (owner && seg) repos.push(owner + "/" + seg);
+          if (owner && seg && repos.indexOf(owner + "/" + seg) === -1) repos.push(owner + "/" + seg);
         }
         ["adriyanmimu-tech/-Play-live", "adriyanmimu-tech/PlayLive-v2"].forEach(function (slug) {
           if (repos.indexOf(slug) === -1) repos.push(slug);
@@ -1323,7 +1323,7 @@
 
             const tagStr = String(rel.tag_name || rel.name || "");
             const vm = tagStr.match(/(\d+(?:\.\d+)+)/);
-            const version = vm && vm[1] ? vm[1] : "2.4.1";
+            const version = vm && vm[1] ? vm[1] : "2.5.0";
             const sizeMb = typeof apk.size === "number" && apk.size > 0
               ? (apk.size / (1024 * 1024)).toFixed(1) + " MB"
               : "15.8 MB";
